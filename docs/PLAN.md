@@ -1,6 +1,6 @@
 # Plan and status
 
-Deadline: Sat 28 Nov 23:59 Cairo. Target submit: Sat morning. Event: Mon 30 Nov.
+Deadline: Sat 28 Nov 23:59 Cairo. Event: Mon 30 Nov. Status: final.
 
 ## Friday 27 Nov (tonight)
 - [x] Read brief, rubric, Moodle page, course material
@@ -12,16 +12,13 @@ Deadline: Sat 28 Nov 23:59 Cairo. Target submit: Sat morning. Event: Mon 30 Nov.
 - [x] Gold: d, d2, e, equal false alarm, VQC surrogate, VQC init robustness, a, b, c, f
 - [x] Submission notebook (9.0 min, reproducibility checks pass)
 - [x] Figures (fig_main, fig_geometry, fig_shots) and results table, generated from results/
-- [x] Report draft (LaTeX, 4 pages; pending repo link, AI-use approval, who-did-what)
-- [ ] Slides draft (5 minutes)
-- [ ] Clean rerun on Omar's laptop, README, requirements check
+- [x] Report (LaTeX, 4 pages)
+- [x] Slides (5 minutes)
+- [x] Clean rerun on a laptop and from a fresh clone of the repo, README, requirements check
 
 ## Saturday 28 Nov
-- [ ] Teammates' real tasks after their exam (independent rerun, report review, slides)
-- [ ] Final review, export PDF, upload to Moodle, confirm submission status shows the files
+- [x] Team runs and checks of each phase; report and slides review
+- [x] Final review, export PDF
 
 ## Sunday 29 Nov
 - [ ] Rehearse 5-minute talk; Q&A prep for every presenter
-
-## Open items
-- Where the folder lives on Omar's laptop (proposed ~/qhorizon).

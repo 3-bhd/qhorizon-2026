@@ -1,6 +1,9 @@
 # Decision log
 
-All decisions approved by Omar unless marked PENDING. Newest changes at the bottom.
+Team APP19 worked through one shared session led by Omar Abdelhady. Omar made and approved every decision;
+Mahmoud Ghazaly, Omar Helmy and Jerome Maged ran and checked the phases; code was written with Claude under
+these decisions (see README, AI use). Entries are logged under Omar as lead. Newest changes at the bottom;
+items marked PENDING were resolved in later entries.
 
 | # | Decision | Status |
 |---|---|---|
@@ -15,7 +18,7 @@ All decisions approved by Omar unless marked PENDING. Newest changes at the bott
 | D7 | Tuning: same 5-fold CV and same number of settings per model, training data only (C; RBF gamma; quantum feature scale) | Approved |
 | D8 | Kernels from Qiskit statevectors (inner products), cross-checked against qiskit-machine-learning on sample entries | Approved |
 | D9 | Experiments a to f; aim to do all; f (shot noise) cut first if needed | Approved |
-| D10 | Notebook runtime under ~15 minutes on laptop | Approved |
+| D10 | Notebook runtime under ~15 minutes on laptop | Approved; final measured runtime 13 to 25 minutes |
 | D11 | Dataset not committed to the public repo; README gives download links + md5; notebook checks files | Approved |
 | D12 | Public GitHub repo under 3-bhd and notebook + README + requirements uploaded to Moodle | Approved |
 

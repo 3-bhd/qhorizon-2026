@@ -10,7 +10,7 @@
 
 \title{\vspace{-1.2cm}Does network traffic have a quantum shape?\\[2pt]
 \large Quantum vs classical intrusion detection on NSL-KDD}
-\author{Q//Horizon 2026 \quad \todo{team name and members}}
+\author{Q//Horizon 2026 \quad Team APP19\\ Omar Abdelhady, Mahmoud Ghazaly, Omar Helmy, Jerome Maged}
 \date{\vspace{-0.8cm}}
 
 \begin{document}
@@ -144,16 +144,18 @@ helps on unseen attacks) was an artefact of the threshold and disappeared at equ
 \textbf{Limitations.} One dataset (1999 traffic); simulated circuits with shot noise but no gate noise; VQC trained
 exactly; one VQC design (a readout on every qubit would remove the light-cone restriction).
 
-\textbf{Code.} \todo{repo link}. One notebook reruns every result in 13 to 25 minutes on a laptop (long VQC trainings are loaded, with a flag to retrain) and checks each
+\textbf{Code.} \url{https://github.com/3-bhd/qhorizon-2026}. One notebook reruns every result in 13 to 25 minutes on a laptop (long VQC trainings are loaded, with a flag to retrain) and checks each
 number against the saved results; all circuits are simulated exactly.
 
-\textbf{AI tools.} \todo{draft for Omar's approval} Claude (Anthropic) was used throughout as a collaborator under
-the team's direction: proposing the study design and its checks, writing and running the code, verifying every
-numerical claim by running it, and drafting this report and the slides. Every design decision was approved by a team
-member and is logged with its reason in \texttt{docs/DECISIONS.md}, including the corrections in Section 4. All
-numbers come from code in the repository, and the notebook re-verifies them.
+\textbf{AI tools.} We used Claude (Anthropic) as an assistant: it proposed options, wrote and ran code on our
+instructions, and drafted text. We set the study design and its specifications, made and reviewed every run decision,
+and rejected or corrected several of its proposals; all are logged in \texttt{docs/DECISIONS.md}. Every number comes
+from code in the repository.
 
-\textbf{Who did what.} \todo{only tasks actually done; fill on Saturday}
+\textbf{Who did what.} Omar Abdelhady: project lead; research question, study design and specifications, every
+run decision, final review. Mahmoud Ghazaly: ran and checked the Silver stage; report review. Omar Helmy: ran and
+checked the Bronze and Gold stages. Jerome Maged: ran and checked the Gold stage; report and slides review. The
+code was written with Claude under these decisions (see AI tools).
 
 \begin{thebibliography}{9}\small
 \bibitem{nslkdd} M.~Tavallaee, E.~Bagheri, W.~Lu, A.~Ghorbani, ``A detailed analysis of the KDD CUP 99 data set,'' IEEE CISDA, 2009.

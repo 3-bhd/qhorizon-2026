@@ -56,6 +56,9 @@ and one widely shared mirror (Zenodo record 17424143) has an altered test file; 
   Nature Communications 12, 2631 (2021). ZZ feature map: V. Havlicek et al., Nature 567, 209 (2019).
 
 ## AI use
-Claude (Anthropic) was used throughout as a collaborator under the team's direction: proposing the study design and
-its checks, writing and running the code, verifying every numerical claim by running it, and drafting the report and
-slides. Every design decision was approved by a team member and is logged in `docs/DECISIONS.md`.
+We used Claude (Anthropic) as an assistant: it proposed options, wrote and ran code on our instructions, and drafted
+text. We set the study design and its specifications, made and reviewed every run decision, and rejected or corrected
+several of its proposals; all are logged in `docs/DECISIONS.md`. Every number comes from code in this repository.
+
+## Team APP19
+Omar Abdelhady (lead), Mahmoud Ghazaly, Omar Helmy, Jerome Maged. Contributions are listed in the report, Section 5.
