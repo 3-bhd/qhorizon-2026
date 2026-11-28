@@ -61,4 +61,4 @@ text. We set the study design and its specifications, made and reviewed every ru
 several of its proposals; all are logged in `docs/DECISIONS.md`. Every number comes from code in this repository.
 
 ## Team APP19
-Omar Abdelhady (lead), Mahmoud Ghazaly, Omar Helmy, Jerome Maged. Contributions are listed in the report, Section 5.
+Omar Abdelhady, Mahmoud Ghazaly, Omar Helmy, Jerome Maged. Contributions are listed in the report, Section 5.
