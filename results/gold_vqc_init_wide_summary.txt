@@ -1,0 +1,26 @@
+Wide starts [-pi, pi], 10 fits:
+      train_acc    acc  auc_unseen  seen_recall@FA0.05  unseen_recall@FA0.05  unseen_recall@FA0.01
+mean      0.880  0.710       0.861               0.735                 0.564                 0.281
+std       0.017  0.045       0.056               0.023                 0.050                 0.117
+min       0.850  0.644       0.752               0.699                 0.498                 0.119
+max       0.902  0.762       0.924               0.759                 0.616                 0.439
+
+Narrow starts [-0.1, 0.1], 20 fits:
+      train_acc    acc  auc_unseen  seen_recall@FA0.05  unseen_recall@FA0.05  unseen_recall@FA0.01
+mean      0.876  0.701       0.842               0.739                 0.542                 0.261
+std       0.018  0.051       0.064               0.029                 0.076                 0.131
+min       0.850  0.613       0.745               0.687                 0.407                 0.069
+max       0.898  0.753       0.917               0.789                 0.675                 0.439
+
+wide, per fit:
+ data_seed  init_seed  iters  train_acc  unseen_recall@FA0.05  auc_unseen
+         0        404     80      0.850                 0.545       0.906
+         0        505     47      0.902                 0.602       0.924
+         1        404     65      0.886                 0.498       0.752
+         1        505     43      0.882                 0.507       0.904
+         2        404     68      0.886                 0.607       0.863
+         2        505     74      0.886                 0.607       0.863
+         3        404     48      0.894                 0.616       0.893
+         3        505     46      0.894                 0.616       0.893
+         4        404     37      0.862                 0.520       0.805
+         4        505     72      0.862                 0.520       0.805

@@ -1,0 +1,23 @@
+                                                       claim  n  mean_a  mean_b  mean_diff a_higher  p_sign_2sided  p_paired_t_2sided
+                 H1 accuracy: quantum ZZ (pi-map) vs RBF SVM  5  0.7735  0.7669     0.0065      3/5         1.0000             0.6754
+                 H1 accuracy: quantum ZZ (xy-map) vs RBF SVM  5  0.7651  0.7669    -0.0018      2/5         1.0000             0.8783
+                       H1 accuracy: quantum angle vs RBF SVM  5  0.7757  0.7669     0.0088      4/5         0.3750             0.3826
+                            H1 accuracy: VQC (8q) vs RBF SVM  5  0.7710  0.7669     0.0041      3/5         1.0000             0.8176
+               H4 unseen@5%: VQC (8q) vs logistic regression  5  0.5692  0.3439     0.2253      5/5         0.0625             0.0375
+                           H4 unseen@5%: VQC (8q) vs RBF SVM  5  0.5692  0.2170     0.3522      5/5         0.0625             0.0027
+               H4 unseen@5%: VQC (8q) vs quantum ZZ (pi-map)  5  0.5692  0.1763     0.3929      5/5         0.0625             0.0007
+                     H4 unseen@5%: VQC (8q) vs quantum angle  5  0.5692  0.1951     0.3741      5/5         0.0625             0.0006
+             H4 unseen@5%: VQC (8q) vs random forest (tuned)  5  0.5692  0.2627     0.3065      5/5         0.0625             0.0032
+         H4 unseen@5%: VQC (8q) vs gradient boosting (tuned)  5  0.5692  0.2491     0.3201      5/5         0.0625             0.0117
+           H4 equal features k=2: VQC vs logistic regression  5  0.6103  0.6018     0.0086      4/5         0.3750             0.8926
+             H4 equal features k=2: VQC vs matched surrogate  5  0.6103  0.4684     0.1420      4/5         0.3750             0.1083
+           H4 equal features k=4: VQC vs logistic regression  5  0.5717  0.5395     0.0322      4/5         0.3750             0.4605
+             H4 equal features k=4: VQC vs matched surrogate  5  0.5717  0.3186     0.2531      5/5         0.0625             0.0092
+           H4 equal features k=6: VQC vs logistic regression  5  0.5520  0.4630     0.0890      4/5         0.3750             0.0605
+             H4 equal features k=6: VQC vs matched surrogate  5  0.5520  0.1966     0.3554      5/5         0.0625             0.0017
+H4 equal features pooled k=2,4,6: VQC vs logistic regression 15  0.5780  0.5348     0.0433    12/15         0.0352             0.1197
+  H4 equal features pooled k=2,4,6: VQC vs matched surrogate 15  0.5780  0.3279     0.2502    14/15         0.0010             0.0000
+              2 vs 8 features unseen@5%: logistic regression  5  0.6018  0.3439     0.2578      5/5         0.0625             0.0058
+                          2 vs 8 features unseen@5%: RBF SVM  5  0.5239  0.2170     0.3069      5/5         0.0625             0.0023
+              2 vs 8 features unseen@5%: quantum ZZ (pi-map)  5  0.5530  0.1763     0.3767      5/5         0.0625             0.0111
+           2 vs 8 features unseen@5%: angle = classical twin  5  0.4964  0.1951     0.3013      5/5         0.0625             0.0022

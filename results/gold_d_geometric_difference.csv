@@ -1,0 +1,82 @@
+seed,quantum,classical,lam,g
+0,quantum ZZ (pi-map),RBF,1e-05,9.474948215164812
+0,quantum ZZ (pi-map),RBF,0.001,5.8109219248815345
+0,quantum ZZ (pi-map),RBF,0.1,2.5410046752210937
+0,quantum ZZ (pi-map),linear,1e-05,6914.42992731134
+0,quantum ZZ (pi-map),linear,0.001,691.4429961970557
+0,quantum ZZ (pi-map),linear,0.1,69.14433434625136
+0,quantum ZZ (pi-map),classical twin,1e-05,4.966063112173881
+0,quantum ZZ (pi-map),classical twin,0.001,2.8812236627919923
+0,quantum ZZ (pi-map),classical twin,0.1,1.670778158719697
+0,quantum ZZ (xy-map),RBF,1e-05,53.26280983193514
+0,quantum ZZ (xy-map),RBF,0.001,21.116893124427683
+0,quantum ZZ (xy-map),RBF,0.1,5.245254221627128
+0,quantum ZZ (xy-map),linear,1e-05,6637.902159409827
+0,quantum ZZ (xy-map),linear,0.001,663.7902545811442
+0,quantum ZZ (xy-map),linear,0.1,66.37941134834661
+0,quantum ZZ (xy-map),classical twin,1e-05,29.10450100903601
+0,quantum ZZ (xy-map),classical twin,0.001,15.435656633559622
+0,quantum ZZ (xy-map),classical twin,0.1,3.8410803038149357
+0,quantum angle,RBF,1e-05,3.5182954115582725
+0,quantum angle,RBF,0.001,2.890451910405914
+0,quantum angle,RBF,0.1,1.654361421968781
+0,quantum angle,linear,1e-05,6940.865287937802
+0,quantum angle,linear,0.001,694.0865363457491
+0,quantum angle,linear,0.1,69.40872916491575
+0,quantum angle,classical twin,1e-05,0.9999999896356266
+0,quantum angle,classical twin,0.001,0.999998963563087
+0,quantum angle,classical twin,0.1,0.9998963722577977
+1,quantum ZZ (pi-map),RBF,1e-05,114.12658068987143
+1,quantum ZZ (pi-map),RBF,0.001,34.25264933353257
+1,quantum ZZ (pi-map),RBF,0.1,5.945403848981424
+1,quantum ZZ (pi-map),linear,1e-05,6194.138797576833
+1,quantum ZZ (pi-map),linear,0.001,619.4139747540695
+1,quantum ZZ (pi-map),linear,0.1,61.94234573991268
+1,quantum ZZ (pi-map),classical twin,1e-05,9.668205531287178
+1,quantum ZZ (pi-map),classical twin,0.001,5.622753093437591
+1,quantum ZZ (pi-map),classical twin,0.1,2.7106132689288813
+1,quantum ZZ (xy-map),RBF,1e-05,52.080821423726654
+1,quantum ZZ (xy-map),RBF,0.001,17.319004330497464
+1,quantum ZZ (xy-map),RBF,0.1,3.8087719429737072
+1,quantum ZZ (xy-map),linear,1e-05,6667.355091531587
+1,quantum ZZ (xy-map),linear,0.001,666.735548828126
+1,quantum ZZ (xy-map),linear,0.1,66.67395074565266
+1,quantum ZZ (xy-map),classical twin,1e-05,6.809193277975728
+1,quantum ZZ (xy-map),classical twin,0.001,4.772999684316106
+1,quantum ZZ (xy-map),classical twin,0.1,2.4697913013473327
+1,quantum angle,RBF,1e-05,68.36382936414432
+1,quantum angle,RBF,0.001,24.46656450351889
+1,quantum angle,RBF,0.1,4.9285207192605
+1,quantum angle,linear,1e-05,6261.162287941775
+1,quantum angle,linear,0.001,626.1163156130574
+1,quantum angle,linear,0.1,62.61249815307972
+1,quantum angle,classical twin,1e-05,0.9999999874708941
+1,quantum angle,classical twin,0.001,0.9999987470916426
+1,quantum angle,classical twin,0.1,0.999874732470715
+2,quantum ZZ (pi-map),RBF,1e-05,10.182165168144346
+2,quantum ZZ (pi-map),RBF,0.001,6.319757535027411
+2,quantum ZZ (pi-map),RBF,0.1,2.4764141932522983
+2,quantum ZZ (pi-map),linear,1e-05,6914.0476700996605
+2,quantum ZZ (pi-map),linear,0.001,691.404772891072
+2,quantum ZZ (pi-map),linear,0.1,69.14053601292822
+2,quantum ZZ (pi-map),classical twin,1e-05,5.590192617011256
+2,quantum ZZ (pi-map),classical twin,0.001,3.1257618823170294
+2,quantum ZZ (pi-map),classical twin,0.1,1.6417667356174455
+2,quantum ZZ (xy-map),RBF,1e-05,2.213873540517116
+2,quantum ZZ (xy-map),RBF,0.001,1.7760999205540366
+2,quantum ZZ (xy-map),RBF,0.1,1.0180098136363318
+2,quantum ZZ (xy-map),linear,1e-05,7021.5800466957535
+2,quantum ZZ (xy-map),linear,0.001,702.1580060182943
+2,quantum ZZ (xy-map),linear,0.1,70.21581406873449
+2,quantum ZZ (xy-map),classical twin,1e-05,2.2658991228004153
+2,quantum ZZ (xy-map),classical twin,0.001,2.0133900190195906
+2,quantum ZZ (xy-map),classical twin,0.1,1.3825958766619166
+2,quantum angle,RBF,1e-05,3.4678434249050816
+2,quantum angle,RBF,0.001,2.845722884134728
+2,quantum angle,RBF,0.1,1.6058681515637951
+2,quantum angle,linear,1e-05,6940.0244020309465
+2,quantum angle,linear,0.001,694.0024481936932
+2,quantum angle,linear,0.1,69.40032460521223
+2,quantum angle,classical twin,1e-05,0.9999999896339029
+2,quantum angle,classical twin,0.001,0.9999989633931378
+2,quantum angle,classical twin,0.1,0.9998963552679814

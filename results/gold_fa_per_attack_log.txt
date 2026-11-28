@@ -1,0 +1,10 @@
+Unseen attack types (>=50 rows): recall at 5% false alarm, mean of 5 seeds
+               rows   VQC  RBF (CV)  ZZ pi (CV)  LogReg    RF
+mscan           996  0.84      0.27        0.18    0.62  0.39
+apache2         737  0.73      0.29        0.16    0.26  0.18
+processtable    685  0.12      0.01        0.06    0.17  0.13
+snmpguess       331  0.01      0.00        0.00    0.00  0.00
+saint           319  0.84      0.95        0.90    0.97  0.96
+mailbomb        293  0.35      0.00        0.00    0.00  0.00
+snmpgetattack   178  0.03      0.00        0.00    0.00  0.00
+httptunnel      133  0.68      0.14        0.15    0.33  0.42

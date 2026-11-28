@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\graphicspath{{../results/figures/}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{\vspace{-1.2cm}Does network traffic have a quantum shape?\\[2pt]
+\large Quantum vs classical intrusion detection on NSL-KDD}
+\author{Q//Horizon 2026 \quad \todo{team name and members}}
+\date{\vspace{-0.8cm}}
+
+\begin{document}
+\maketitle
+
+\section{Question and dataset}
+Can a quantum classifier detect network attacks, including attack types it never saw in training, and can we tell
+\emph{before training} whether the data has the structure a quantum kernel needs to beat a classical one?
+
+\textbf{Data.} NSL-KDD \cite{nslkdd}, the cleaned version of KDD Cup 1999 traffic: 41 features per connection
+(3 categorical), labelled normal or one of many attack types. We use the official split: KDDTrain+ (125,973 rows,
+46.5\% attacks, 22 attack types) and KDDTest+ (22,544 rows, 56.9\% attacks). Seventeen attack types in KDDTest+ never
+appear in training; they are 3,750 rows, 29.2\% of test attacks, and we report them separately as \emph{unseen}
+attacks. The official UNB page currently lists the dataset as unavailable; we use a public mirror verified by MD5,
+after finding that another mirror (Zenodo) had altered the test file (attack names removed, 306 values overwritten).
+
+\section{Approach}
+\textbf{Preprocessing.} Per run, a class-balanced subsample of 500 training rows; one-hot encoding of the 3
+categorical features, $\log(1+x)$ of 16 heavy-tailed counts, standardisation, PCA to 8 components (73\% of the
+variance), standardisation again. Everything is fit on the 500 training rows only and applied unchanged to the test
+set. Kernel matrices grow with the square of the training size, which is why we subsample; every model sees the
+same 500 rows.
+
+\textbf{Quantum models} (Qiskit, exact statevector simulation, 2 to 10 qubits, one feature per qubit).
+(i) \emph{ZZ feature-map kernel} \cite{havlicek}: Hadamards, then single-qubit phases $2\phi(x_i)$ and pairwise
+phases $2\phi(x_i,x_j)$ on neighbouring qubits, repeated twice; kernel $K(x,x')=|\langle\psi(x')|\psi(x)\rangle|^2$
+fed to an SVM. Qiskit's default pair phase is $(\pi-x_i)(\pi-x_j)$; we also test $x_ix_j$. (ii) \emph{Angle-encoding
+kernel}, RX$(x_i)$ on each qubit. Without entanglement this kernel equals
+$\prod_i\cos^2\!\big((x_i-x'_i)/2\big)$, which we verified numerically (difference $10^{-15}$), so it is a
+\emph{classical twin}: any gain the ZZ kernel shows over it must come from entanglement. (iii) A \emph{variational
+classifier (VQC)}: angle encoding, then $r$ trainable layers of RY rotations and a chain of CNOTs
+(\texttt{real\_amplitudes}), $P(\text{attack}) = (1-\langle Z_0\rangle)/2$, cross-entropy loss, L-BFGS with exact
+gradients (adjoint method; checked against finite differences to $10^{-10}$).
+
+\textbf{Classical models.} RBF SVM (the like-for-like comparison: same SVM, only the kernel changes), logistic
+regression, and random forest and gradient boosting as references.
+
+\textbf{Fair protocol.} Five seeds. Every model gets the same tuning budget: 25 settings chosen by 5-fold
+cross-validation on the 500 training rows (kernels: feature scale or RBF width $\times$ $C$; VQC: $r\in\{1..5\}\times$
+5 scales; logistic regression: 25 values of $C$; random forest and gradient boosting: 25 tree settings). Each model is refit on the 500 rows and scored on all 22,544 test rows. Besides accuracy and F1 we report,
+for each model, the recall on seen and unseen attacks when its threshold flags 5\% of normal traffic
+(\emph{equal false alarm}). These thresholds are set on test \emph{normal} traffic only, an evaluation choice;
+thresholds set on held-out training normals land at different test false-alarm rates for different models (1.9\% for
+the VQC, about 9\% for most others) because of the shift, so they cannot rank detectors.
+
+\textbf{Can quantum win here at all?} Huang et al.\ \cite{huang} define the geometric difference
+$g(K_C\|K_Q)=\sqrt{\|\sqrt{K_Q}K_C^{-1}\sqrt{K_Q}\|_\infty}$ between a classical and a quantum kernel on the
+training points. If $g$ is small for the closest classical kernel (we take the minimum over RBF and twin kernels at
+every tuned width), no labelling of the data lets the quantum kernel predict much better; an advantage requires $g$
+of order $\sqrt{N}$ ($\approx 22$ here). As a \emph{positive control} we build labels from the quantum kernel's own
+geometry \cite{huang}: there, quantum should win, but only if $g$ is large.
+
+\section{Results}
+\begin{table}[t]\centering\small
+\caption{KDDTest+, 5 seeds, mean (std); quantum models above the line, classical below. ``Unseen @5\% FA'': share
+of the 3,750 attacks of types absent from training that a model flags when its threshold flags 5\% of test normal
+traffic. Accuracy differences are not significant (paired $p\ge0.38$). Generated from \texttt{results/} by
+\texttt{scripts/make\_figures.py}.}\label{tab:main}
+\input{main_table.tex}
+\end{table}
+\textbf{H1: tuned quantum kernels tie with classical models.} On the same
+8 features and 500 training rows, every model reaches 0.76 to 0.78 test accuracy; the spread across seeds (0.01 to
+0.03) is as large as the gaps between models (Fig.~\ref{fig:main}, left). All 12 ZZ variants we tried (two pair-phase
+maps, linear or all-to-all entanglement, 1 to 3 repetitions) score 0.753 to 0.782, and 2 to 10 qubits do not change
+this. The angle kernel and its classical twin give identical predictions on all 22,544 test rows, as they must.
+Cross-validation accuracy is about 0.98 for most settings while test accuracy is about 0.77: KDDTest+ is shifted
+from KDDTrain+ by design, so CV cannot tell good settings from bad ones; we disclose that ties go to the first
+setting checked, the same rule for every model.
+
+\textbf{H2: the geometric test predicts the tie before training, and the control shows it works.} Across all 80 tuned
+ZZ runs (12 encodings and 2 to 10 qubits, 5 seeds), the geometric difference to the closest classical kernel is
+$g = 1.0$ to $3.9$, far below $\sqrt{N}\approx 22$ (Fig.~\ref{fig:geometry}): tuning always lands the quantum kernel
+where a classical kernel can imitate it. On labels engineered from the quantum geometry, a quantum kernel with small
+$g$ gains nothing (gap $-0.001$ and $+0.009$), while one with $g\approx 22$ wins all 15 comparisons by 12.5 points.
+That same large-$g$ kernel \emph{loses} by 7.4 points on the real labels: real attacks do not have the structure its
+geometry rewards. A single number computed from training data alone therefore told us in advance that no quantum
+kernel here would beat classical.
+
+\textbf{H3: the settings that avoid concentration are the ones real hardware struggles with.} With large feature scales
+the ZZ kernel concentrates (seed 0: median kernel value 0.002 at scales 0.3 to 3, so every pair of points looks
+unrelated) and accuracy falls to 0.661 at scale 1 and 0.609 at scale 3. Tuning avoids this by choosing small scales, where kernel values sit near 1 (median 0.91) and the
+differences between them are small. Estimating each kernel entry from finite shots, as hardware must, then costs
+accuracy: 0.686, 0.727 and 0.742 at 100, 1,000 and 10,000 shots against 0.773 exact (Fig.~\ref{fig:shots}), with
+about $1.1\times 10^7$ kernel entries to estimate ($500\times 499/2$ training pairs plus $22{,}544\times 500$ test entries).
+
+\textbf{H4: on new attack types, simpler models generalise better, and the VQC is simple by construction.}
+At 5\% false alarm the VQC flags 57\% of unseen attacks, against at most 34\% for any other model on 8 features
+(Table~\ref{tab:main}; higher on 5/5 seeds against each model, paired $t$-test $p=0.0006$ to $0.04$). The reason is
+in the circuit: we read out $Z$ on qubit 0 and the CNOTs form a chain, so each layer adds only one qubit to the
+measurement's light cone, and a VQC with $r$ layers depends only on the first $r+1$ features (verified: changing the
+others moves the output by $<10^{-15}$). Tuned to 4 or 5 layers, the ``8-qubit'' VQC uses only 5 to 6 features, and
+fewer features help \emph{every} model on unseen attacks (2 vs 8 features: $p=0.002$ to $0.011$; logistic regression
+rises from 34\% to 60\%). At equal features (Fig.~\ref{fig:main}, right) the VQC \emph{matches} logistic regression
+(ahead on 12 of 15 seed-feature pairs, mean $+4$ points, but paired $p=0.12$: not distinguishable). Its output is
+\emph{exactly} a linear model on the $3^k$ products of $\{1,\cos x_i,\sin x_i\}$ (checked to $10^{-14}$), yet a generic
+classical model on those same features, with the same budget, catches far fewer unseen attacks (47\%, 32\%, 20\% at
+$k=2,4,6$ vs 61\%, 57\%, 55\%; 14 of 15 pairs, $p<10^{-4}$) at equal accuracy. So the edge is not quantum capacity:
+restricting the model to 40 to 48 trainable angles acts as strong regularisation. Two qualifications: the edge is at
+low false-alarm rates (over all thresholds random forest ranks unseen attacks best, AUC 0.884 vs 0.857), and unlike the
+kernels the VQC barely suffers from shot noise at inference (0.568 at 1,000 shots, 0.554 at 100), because it needs one
+estimate per test point instead of 500 near-1 kernel values. Seeds share one test set, so $p$-values are indicative.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_main.pdf}
+\caption{Left: test accuracy, same 8 features, 500 training rows and tuning budget for every model; dots are the
+5 seeds, bars and numbers the means (blue: quantum; aqua: quantum circuit whose kernel equals a classical formula;
+orange: classical). Right: share of the 3,750 unseen-type test attacks each model flags at 5\% false alarm, against the
+number of PCA features the model actually uses (5 seeds, mean $\pm$ std).}\label{fig:main}
+\end{figure}
+\begin{figure}[t]\centering
+\begin{minipage}{0.6\linewidth}\includegraphics[width=\linewidth]{fig_geometry.pdf}\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\includegraphics[width=\linewidth]{fig_shots.pdf}\end{minipage}
+\caption{Left: geometric difference to the closest classical kernel vs the quantum advantage it allows. Band: all
+80 tuned ZZ runs. Points: positive control (3 seeds $\times$ 3 kernel scales, mean of 5 held-out splits each).
+Right: ZZ kernel accuracy when each kernel entry is estimated from finite shots (5 seeds, mean $\pm$ std).}
+\label{fig:geometry}\label{fig:shots}
+\end{figure}
+
+\section{What we learned}
+(1) \textbf{Test before you train.} The geometric difference, computed from training data alone, predicted that no
+quantum kernel here could beat classical, and a positive control showed the test does detect an advantage when one
+exists. (2) \textbf{Tuning makes quantum kernels classical.} Every setting that avoids kernel concentration lands where
+a classical kernel imitates it, and where real hardware would need many shots. (3) \textbf{Know what your circuit
+can see.} The VQC's best result came from its light cone, a design property we found only by asking why tuning always
+chose the most layers. It is also the model that survives finite shots. (4) \textbf{Generalising to new attacks rewards simplicity}, quantum or not; cross-validation
+under train/test shift cannot see this (CV accuracy $\approx0.98$, test $\approx0.77$). (5) \textbf{Check your data and
+your first impressions.} A widely used mirror had an altered test file; a first finding (tuning by kernel alignment
+helps on unseen attacks) was an artefact of the threshold and disappeared at equal false alarm.
+
+\section{Reproducibility, AI use and contributions}
+\textbf{Limitations.} One dataset (1999 traffic); simulated circuits with shot noise but no gate noise; VQC trained
+exactly; one VQC design (a readout on every qubit would remove the light-cone restriction).
+
+\textbf{Code.} \todo{repo link}. One notebook reruns every result in 13 to 25 minutes on a laptop (long VQC trainings are loaded, with a flag to retrain) and checks each
+number against the saved results; all circuits are simulated exactly.
+
+\textbf{AI tools.} \todo{draft for Omar's approval} Claude (Anthropic) was used throughout as a collaborator under
+the team's direction: proposing the study design and its checks, writing and running the code, verifying every
+numerical claim by running it, and drafting this report and the slides. Every design decision was approved by a team
+member and is logged with its reason in \texttt{docs/DECISIONS.md}, including the corrections in Section 4. All
+numbers come from code in the repository, and the notebook re-verifies them.
+
+\textbf{Who did what.} \todo{only tasks actually done; fill on Saturday}
+
+\begin{thebibliography}{9}\small
+\bibitem{nslkdd} M.~Tavallaee, E.~Bagheri, W.~Lu, A.~Ghorbani, ``A detailed analysis of the KDD CUP 99 data set,'' IEEE CISDA, 2009.
+\bibitem{havlicek} V.~Havl\'{i}\v{c}ek et al., ``Supervised learning with quantum-enhanced feature spaces,'' Nature 567, 209 (2019).
+\bibitem{huang} H.-Y.~Huang et al., ``Power of data in quantum machine learning,'' Nature Communications 12, 2631 (2021).
+\end{thebibliography}
+\end{document}

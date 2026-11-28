@@ -1,0 +1,6 @@
+seed 0 vqc 146s
+seed 1 vqc 52s
+seed 2 vqc 90s
+seed 3 vqc 84s
+seed 4 vqc 50s
+done

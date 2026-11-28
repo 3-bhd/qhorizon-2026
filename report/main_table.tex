@@ -1,0 +1,16 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Model (8 PCA features, 500 rows) & Accuracy & AUC unseen & Unseen @5\% FA & Unseen @1\% FA \\
+\midrule
+ZZ kernel, $(\pi-x_i)(\pi-x_j)$ map & 0.773 {\scriptsize (0.023)} & 0.849 {\scriptsize (0.019)} & 0.176 {\scriptsize (0.082)} & 0.035 {\scriptsize (0.023)} \\
+ZZ kernel, $x_ix_j$ map & 0.765 {\scriptsize (0.012)} & 0.830 {\scriptsize (0.036)} & 0.175 {\scriptsize (0.077)} & 0.042 {\scriptsize (0.027)} \\
+Angle kernel = classical twin & 0.776 {\scriptsize (0.023)} & 0.844 {\scriptsize (0.022)} & 0.195 {\scriptsize (0.064)} & 0.025 {\scriptsize (0.028)} \\
+VQC (uses 5 or 6 features) & 0.771 {\scriptsize (0.016)} & 0.857 {\scriptsize (0.057)} & \textbf{0.569 {\scriptsize (0.048)}} & \textbf{0.285 {\scriptsize (0.058)}} \\
+\midrule
+RBF SVM & 0.767 {\scriptsize (0.033)} & 0.838 {\scriptsize (0.020)} & 0.217 {\scriptsize (0.085)} & 0.046 {\scriptsize (0.044)} \\
+Logistic regression & 0.765 {\scriptsize (0.020)} & 0.821 {\scriptsize (0.030)} & 0.344 {\scriptsize (0.131)} & 0.089 {\scriptsize (0.078)} \\
+Random forest (tuned) & 0.772 {\scriptsize (0.016)} & \textbf{0.884 {\scriptsize (0.012)}} & 0.263 {\scriptsize (0.095)} & 0.078 {\scriptsize (0.022)} \\
+Gradient boosting (tuned) & 0.766 {\scriptsize (0.019)} & 0.792 {\scriptsize (0.073)} & 0.249 {\scriptsize (0.135)} & 0.069 {\scriptsize (0.078)} \\
+\bottomrule
+\end{tabular}}

@@ -1,0 +1,5 @@
+seed 0: chosen reps=5 scale=1.0 cv=0.904 unseen@5%FA=0.527 acc=0.758 (173s)
+seed 1: chosen reps=4 scale=2.0 cv=0.890 unseen@5%FA=0.577 acc=0.760 (150s)
+seed 2: chosen reps=5 scale=1.0 cv=0.908 unseen@5%FA=0.608 acc=0.749 (145s)
+seed 3: chosen reps=5 scale=1.0 cv=0.932 unseen@5%FA=0.487 acc=0.757 (140s)
+seed 4: chosen reps=4 scale=1.5 cv=0.894 unseen@5%FA=0.561 acc=0.750 (169s)

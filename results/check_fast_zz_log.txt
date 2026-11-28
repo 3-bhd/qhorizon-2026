@@ -1,0 +1,2 @@
+worst deviation over 48 configurations: 5.77e-15
+22,544 states, 8 qubits, full: fast 0.9s vs qiskit ~95s (extrapolated)

@@ -1,0 +1,55 @@
+seed,set,kernel,alignment
+0,train,quantum ZZ (pi-map),0.15767173857252573
+0,train,quantum ZZ (xy-map),0.34280414855425784
+0,train,quantum angle,0.3042763850056307
+0,train,classical twin,0.304276385005631
+0,train,RBF,0.2937911282161482
+0,train,linear,0.2795314224637454
+0,seen attacks vs normal,quantum ZZ (pi-map),0.12614212453506146
+0,seen attacks vs normal,quantum ZZ (xy-map),0.30399113228601504
+0,seen attacks vs normal,quantum angle,0.25342758052959985
+0,seen attacks vs normal,classical twin,0.25342758052959985
+0,seen attacks vs normal,RBF,0.24596535979652612
+0,seen attacks vs normal,linear,0.23968432062321895
+0,unseen attacks vs normal,quantum ZZ (pi-map),0.12654895802469404
+0,unseen attacks vs normal,quantum ZZ (xy-map),0.2902797725686911
+0,unseen attacks vs normal,quantum angle,0.22587627378175854
+0,unseen attacks vs normal,classical twin,0.22587627378175845
+0,unseen attacks vs normal,RBF,0.13863492310822548
+0,unseen attacks vs normal,linear,0.0324983602396942
+1,train,quantum ZZ (pi-map),0.23638958160224244
+1,train,quantum ZZ (xy-map),0.33450730419434616
+1,train,quantum angle,0.36616135524508053
+1,train,classical twin,0.36616135524508053
+1,train,RBF,0.2840472697569313
+1,train,linear,0.26877408172595607
+1,seen attacks vs normal,quantum ZZ (pi-map),0.23671000289924599
+1,seen attacks vs normal,quantum ZZ (xy-map),0.3251203066651527
+1,seen attacks vs normal,quantum angle,0.3459086971291935
+1,seen attacks vs normal,classical twin,0.3459086971291934
+1,seen attacks vs normal,RBF,0.27742473180420424
+1,seen attacks vs normal,linear,0.2691441115754527
+1,unseen attacks vs normal,quantum ZZ (pi-map),0.22764272152152862
+1,unseen attacks vs normal,quantum ZZ (xy-map),0.2592587610967952
+1,unseen attacks vs normal,quantum angle,0.26041425544016056
+1,unseen attacks vs normal,classical twin,0.2604142554401605
+1,unseen attacks vs normal,RBF,0.24059893869022275
+1,unseen attacks vs normal,linear,0.2392625179384007
+2,train,quantum ZZ (pi-map),0.1330826678267183
+2,train,quantum ZZ (xy-map),0.2907125847759084
+2,train,quantum angle,0.3005107239069997
+2,train,classical twin,0.30051072390699973
+2,train,RBF,0.2896175250367181
+2,train,linear,0.2765793228939593
+2,seen attacks vs normal,quantum ZZ (pi-map),0.10981710913942708
+2,seen attacks vs normal,quantum ZZ (xy-map),0.20008881366835915
+2,seen attacks vs normal,quantum angle,0.2125037218322166
+2,seen attacks vs normal,classical twin,0.21250372183221652
+2,seen attacks vs normal,RBF,0.19947383807374167
+2,seen attacks vs normal,linear,0.18899748830555496
+2,unseen attacks vs normal,quantum ZZ (pi-map),0.13493994301861809
+2,unseen attacks vs normal,quantum ZZ (xy-map),0.2040520505082439
+2,unseen attacks vs normal,quantum angle,0.20877863926724355
+2,unseen attacks vs normal,classical twin,0.20877863926724344
+2,unseen attacks vs normal,RBF,0.20108939558455008
+2,unseen attacks vs normal,linear,0.19211961137874872

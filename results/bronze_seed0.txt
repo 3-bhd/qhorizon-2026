@@ -1,0 +1,8 @@
+PCA explained variance (8 comps): 0.731
+quantum zz kernel      acc 0.682  F1 0.634  attack recall 0.483  unseen recall 0.087  seen recall 0.647  false alarm 0.055  (39.6s)
+                       train kernel off-diagonal mean 0.036, median 0.002
+quantum angle kernel   acc 0.767  F1 0.762  attack recall 0.656  unseen recall 0.335  seen recall 0.788  false alarm 0.085  (7.4s)
+                       train kernel off-diagonal mean 0.548, median 0.594
+classical twin         acc 0.767  F1 0.762  attack recall 0.656  unseen recall 0.335  seen recall 0.788  false alarm 0.085  (1.5s)
+RBF SVM                acc 0.772  F1 0.768  attack recall 0.662  unseen recall 0.354  seen recall 0.789  false alarm 0.081  (0.0s)
+logistic regression    acc 0.750  F1 0.738  attack recall 0.621  unseen recall 0.268  seen recall 0.767  false alarm 0.081  (0.0s)

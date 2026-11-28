@@ -1,0 +1,15 @@
+CV reps=2 scale=0.3: 0.606 (120s)
+CV reps=2 scale=1.0: 0.822 (65s)
+CV reps=4 scale=0.3: 0.654 (533s)
+CV reps=4 scale=1.0: 0.860 (640s)
+chosen: reps=4, scale=1.0
+seed 0: {'seed': 0, 'model': 'quantum VQC (reduced tuning)', 'params': '{"reps": 4, "scale": 1.0}', 'train_acc': 0.85, 'iters': 75, 'acc': 0.6524574166075231, 'f1': 0.5724420190995907, 'attack_recall': np.float64(0.4087119145951843), 'unseen_recall': np.float64(0.4261333333333333), 'seen_recall': np.float64(0.4015193218099747), 'false_alarm': np.float64(0.025435073627844713)} (149s)
+seed 1: {'seed': 1, 'model': 'quantum VQC (reduced tuning)', 'params': '{"reps": 4, "scale": 1.0}', 'train_acc': 0.83, 'iters': 29, 'acc': 0.6110716820440029, 'f1': 0.4984555542844068, 'attack_recall': np.float64(0.3395153120860282), 'unseen_recall': np.float64(0.28773333333333334), 'seen_recall': np.float64(0.36089397776065174), 'false_alarm': np.float64(0.030068993924415612)} (53s)
+seed 2: {'seed': 2, 'model': 'quantum VQC (reduced tuning)', 'params': '{"reps": 4, "scale": 1.0}', 'train_acc': 0.898, 'iters': 41, 'acc': 0.7654808374733854, 'f1': 0.7451679760929291, 'attack_recall': np.float64(0.6023533078781267), 'unseen_recall': np.float64(0.40346666666666664), 'seen_recall': np.float64(0.6844654849719256), 'false_alarm': np.float64(0.018947585212645453)} (91s)
+seed 3: {'seed': 3, 'model': 'quantum VQC (reduced tuning)', 'params': '{"reps": 4, "scale": 1.0}', 'train_acc': 0.898, 'iters': 44, 'acc': 0.7449432221433641, 'f1': 0.7148666071605673, 'attack_recall': np.float64(0.5616769266734201), 'unseen_recall': np.float64(0.4296), 'seen_recall': np.float64(0.6162060993063966), 'false_alarm': np.float64(0.012872000823808053)} (86s)
+seed 4: {'seed': 4, 'model': 'quantum VQC (reduced tuning)', 'params': '{"reps": 4, "scale": 1.0}', 'train_acc': 0.836, 'iters': 26, 'acc': 0.5947480482611781, 'f1': 0.45625520771336747, 'attack_recall': np.float64(0.2986830826774721), 'unseen_recall': np.float64(0.2928), 'seen_recall': np.float64(0.30111196741164814), 'false_alarm': np.float64(0.014004736896303162)} (58s)
+      train_acc    acc     f1  ...  unseen_recall  seen_recall  false_alarm
+mean      0.862  0.674  0.597  ...          0.368        0.473        0.020
+std       0.033  0.078  0.128  ...          0.072        0.168        0.007
+
+[2 rows x 7 columns]

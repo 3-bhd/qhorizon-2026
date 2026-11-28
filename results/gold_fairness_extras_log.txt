@@ -1,0 +1,27 @@
+seed 0 done (354s): random forest (tuned) u5=0.172 acc=0.779, gradient boosting (tuned) u5=0.065 acc=0.764, classical surrogate of VQC (tuned scale x C) u5=0.122 acc=0.748
+seed 1 done (603s): random forest (tuned) u5=0.347 acc=0.755, gradient boosting (tuned) u5=0.409 acc=0.781, classical surrogate of VQC (tuned scale x C) u5=0.269 acc=0.763
+seed 2 done (44s): random forest (tuned) u5=0.318 acc=0.779, gradient boosting (tuned) u5=0.240 acc=0.766, classical surrogate of VQC (tuned scale x C) u5=0.148 acc=0.763
+seed 3 done (46s): random forest (tuned) u5=0.329 acc=0.791, gradient boosting (tuned) u5=0.347 acc=0.783, classical surrogate of VQC (tuned scale x C) u5=0.312 acc=0.806
+seed 4 done (45s): random forest (tuned) u5=0.148 acc=0.756, gradient boosting (tuned) u5=0.185 acc=0.735, classical surrogate of VQC (tuned scale x C) u5=0.357 acc=0.785
+                                                acc            f1           auc        auc_unseen        seen_recall_fa5        unseen_recall_fa5        unseen_recall_fa1       
+                                               mean    std   mean    std   mean    std       mean    std            mean    std              mean    std              mean    std
+model                                                                                                                                                                            
+random forest (tuned)                         0.772  0.016  0.766  0.020  0.927  0.011      0.884  0.012           0.726  0.016             0.263  0.095             0.078  0.022
+gradient boosting (tuned)                     0.766  0.019  0.756  0.022  0.870  0.031      0.792  0.073           0.725  0.052             0.249  0.135             0.069  0.078
+classical surrogate of VQC (tuned scale x C)  0.773  0.023  0.767  0.027  0.913  0.020      0.840  0.059           0.783  0.042             0.241  0.103             0.047  0.026
+ seed                                        model                                params
+    0                        random forest (tuned)                             (None, 1)
+    0                    gradient boosting (tuned)                             (1.0, 15)
+    0 classical surrogate of VQC (tuned scale x C)                (0.3, np.float64(1.0))
+    1                        random forest (tuned)                            (None, 10)
+    1                    gradient boosting (tuned)                              (1.0, 7)
+    1 classical surrogate of VQC (tuned scale x C)                (0.3, np.float64(1.0))
+    2                        random forest (tuned)                             (None, 1)
+    2                    gradient boosting (tuned)                             (0.1, 15)
+    2 classical surrogate of VQC (tuned scale x C)                (0.3, np.float64(1.0))
+    3                        random forest (tuned)                             (None, 1)
+    3                    gradient boosting (tuned)                              (0.3, 7)
+    3 classical surrogate of VQC (tuned scale x C) (0.3, np.float64(31.622776601683793))
+    4                        random forest (tuned)                             (None, 1)
+    4                    gradient boosting (tuned)                              (0.3, 7)
+    4 classical surrogate of VQC (tuned scale x C)                (0.6, np.float64(1.0))

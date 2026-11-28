@@ -1,0 +1,6 @@
+seed 0 kernels 179s
+seed 1 kernels 180s
+seed 2 kernels 175s
+seed 3 kernels 172s
+seed 4 kernels 170s
+done

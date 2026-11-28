@@ -1,0 +1,33 @@
+ seed                    params  cv_acc  train_acc  iters   acc    f1  false_alarm   auc  auc_unseen  seen_recall_fa5  unseen_recall_fa5  unseen_recall_fa1
+    0 {"reps": 5, "scale": 1.0}   0.908      0.908    150 0.789 0.778        0.023 0.918       0.919            0.772              0.632              0.284
+    1 {"reps": 4, "scale": 2.0}   0.890      0.892     46 0.760 0.737        0.020 0.902       0.882            0.647              0.577              0.344
+    2 {"reps": 5, "scale": 1.5}   0.916      0.922     47 0.785 0.771        0.020 0.922       0.861            0.741              0.593              0.315
+    3 {"reps": 5, "scale": 1.0}   0.932      0.936    144 0.769 0.752        0.027 0.895       0.858            0.733              0.524              0.294
+    4 {"reps": 5, "scale": 1.0}   0.896      0.918     87 0.752 0.727        0.019 0.887       0.765            0.802              0.520              0.189
+
+5-seed means (equal 5% test false alarm):
+                             model   acc  auc_unseen  unseen_fa5  unseen_fa5_sd  unseen_fa1  seen_fa5
+         quantum VQC (FULL budget) 0.771       0.857       0.569          0.048       0.285     0.739
+                       quantum VQC 0.674       0.865       0.523          0.086       0.238     0.742
+               logistic regression 0.765       0.821       0.344          0.131       0.089     0.728
+    ref: random forest (same data) 0.773       0.885       0.258          0.090       0.075     0.731
+ref: gradient boosting (same data) 0.760       0.835       0.235          0.143       0.075     0.708
+        classical surrogate of VQC   NaN       0.803       0.221          0.098       0.070     0.730
+                           RBF SVM 0.767       0.838       0.217          0.085       0.046     0.755
+                    classical twin 0.776       0.844       0.195          0.064       0.025     0.768
+                     quantum angle 0.776       0.844       0.195          0.064       0.025     0.768
+               quantum ZZ (pi-map) 0.773       0.849       0.176          0.082       0.035     0.725
+               quantum ZZ (xy-map) 0.765       0.830       0.175          0.077       0.042     0.749
+
+seeds where full-budget VQC beats each model (unseen @5% FA):
+  RBF SVM: 5/5
+  classical twin: 5/5
+  logistic regression: 5/5
+  quantum VQC: 3/5
+  quantum ZZ (pi-map): 5/5
+  quantum ZZ (xy-map): 5/5
+  quantum angle: 5/5
+  ref: gradient boosting (same data): 5/5
+  ref: random forest (same data): 5/5
+
+CV grid: chosen settings at grid edge? ['{"reps": 5, "scale": 1.0}', '{"reps": 4, "scale": 2.0}', '{"reps": 5, "scale": 1.5}', '{"reps": 5, "scale": 1.0}', '{"reps": 5, "scale": 1.0}']

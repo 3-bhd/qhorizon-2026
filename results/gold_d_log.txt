@@ -1,0 +1,43 @@
+seed 0 done
+seed 1 done
+seed 2 done
+
+Geometric difference g(K_C || K_Q), mean over 3 seeds (sqrt(N) = 22.4):
+                                       mean                     std                
+lam                                 0.00001 0.00100 0.10000 0.00001 0.00100 0.10000
+quantum             classical                                                      
+quantum ZZ (pi-map) RBF               44.59   15.46    3.65   60.22   16.28    1.98
+                    classical twin     6.74    3.88    2.01    2.55    1.52    0.61
+                    linear          6674.21  667.42   66.74  415.75   41.57    4.16
+quantum ZZ (xy-map) RBF               35.85   13.40    3.36   29.14   10.25    2.15
+                    classical twin    12.73    7.41    2.56   14.36    7.09    1.23
+                    linear          6775.61  677.56   67.76  213.52   21.35    2.14
+quantum angle       RBF               25.12   10.07    2.73   37.45   12.47    1.90
+                    classical twin     1.00    1.00    1.00    0.00    0.00    0.00
+                    linear          6714.02  671.40   67.14  392.18   39.22    3.92
+
+Centered alignment, mean (std) over 3 seeds:
+                                      mean                                                    std                                
+set                 seen attacks vs normal  train unseen attacks vs normal seen attacks vs normal  train unseen attacks vs normal
+kernel                                                                                                                           
+RBF                                  0.241  0.289                    0.193                  0.039  0.005                    0.051
+classical twin                       0.271  0.324                    0.232                  0.068  0.037                    0.026
+linear                               0.233  0.275                    0.155                  0.041  0.006                    0.108
+quantum ZZ (pi-map)                  0.158  0.176                    0.163                  0.069  0.054                    0.056
+quantum ZZ (xy-map)                  0.276  0.323                    0.251                  0.067  0.028                    0.044
+quantum angle                        0.271  0.324                    0.232                  0.068  0.037                    0.026
+{'scale': 0.003, 'kernel_median': 0.9977064459030976, 'g_vs_rbf': 1.5827450640162113, 'g_vs_linear': 705.5940500294846, 'train_alignment': 0.13904612163448504, 'test_acc': 0.7452980837473385, 'unseen_recall': 0.236}
+{'scale': 0.01, 'kernel_median': 0.9748637627757571, 'g_vs_rbf': 5.8109219248815345, 'g_vs_linear': 691.4429961970557, 'train_alignment': 0.15767173857252573, 'test_acc': 0.745874733853797, 'unseen_recall': 0.19413333333333332}
+{'scale': 0.03, 'kernel_median': 0.7958913698435811, 'g_vs_rbf': 34.95848153399813, 'g_vs_linear': 605.7655208561738, 'train_alignment': 0.2588638379577647, 'test_acc': 0.737180624556423, 'unseen_recall': 0.188}
+{'scale': 0.1, 'kernel_median': 0.0797547686122783, 'g_vs_rbf': 127.1114271266882, 'g_vs_linear': 336.640528245104, 'train_alignment': 0.5191262785002961, 'test_acc': 0.7754613200851668, 'unseen_recall': 0.42773333333333335}
+{'scale': 0.3, 'kernel_median': 0.003167497594906373, 'g_vs_rbf': 162.21888332971315, 'g_vs_linear': 216.3575216625163, 'train_alignment': 0.32851818086703094, 'test_acc': 0.7523953158268275, 'unseen_recall': 0.38986666666666664}
+{'scale': 1.0, 'kernel_median': 0.002352257886183775, 'g_vs_rbf': 135.27225618444828, 'g_vs_linear': 149.52706039566533, 'train_alignment': 0.15834304935642882, 'test_acc': 0.6612402413058907, 'unseen_recall': 0.07733333333333334}
+{'scale': 3.0, 'kernel_median': 0.002087097169885295, 'g_vs_rbf': 68.02467090544937, 'g_vs_linear': 70.39978926328195, 'train_alignment': 0.06365299096481775, 'test_acc': 0.6086763662171752, 'unseen_recall': 0.228}
+   scale  kernel_median  g_vs_rbf  g_vs_linear  train_alignment  test_acc  unseen_recall
+0  0.003          0.998     1.583      705.594            0.139     0.745          0.236
+1  0.010          0.975     5.811      691.443            0.158     0.746          0.194
+2  0.030          0.796    34.958      605.766            0.259     0.737          0.188
+3  0.100          0.080   127.111      336.641            0.519     0.775          0.428
+4  0.300          0.003   162.219      216.358            0.329     0.752          0.390
+5  1.000          0.002   135.272      149.527            0.158     0.661          0.077
+6  3.000          0.002    68.025       70.400            0.064     0.609          0.228

@@ -1,0 +1,19 @@
+All 20 VQC fits (5 data seeds x 4 inits):
+        acc  auc_all  auc_unseen  seen_recall@FA0.05  unseen_recall@FA0.05  unseen_recall@FA0.01
+mean  0.701    0.883       0.842               0.739                 0.542                 0.261
+std   0.051    0.027       0.064               0.029                 0.076                 0.131
+min   0.613    0.847       0.745               0.687                 0.407                 0.069
+max   0.753    0.921       0.917               0.789                 0.675                 0.439
+
+unseen recall @5% FA by data seed x init:
+init_seed    101    202    303  orig (=data seed)
+data_seed                                        
+0          0.545  0.545  0.675              0.545
+1          0.507  0.507  0.507              0.464
+2          0.607  0.607  0.607              0.606
+3          0.594  0.594  0.594              0.594
+4          0.520  0.411  0.411              0.407
+
+iterations: [35, 42, 48, 49, 49, 49, 50, 54, 55, 55, 56, 58, 58, 61, 83]
+fits below best non-VQC model mean (LogReg 0.344): 0 of 20
+fits below RBF mean (0.217): 0

@@ -1,0 +1,63 @@
+seed 0 done in 112s
+seed 1 done in 100s
+seed 2 done in 99s
+seed 3 done in 107s
+seed 4 done in 103s
+ceiling: random forest (full data) in 17s
+ceiling: gradient boosting (full data) in 76s
+                                          acc            f1        attack_recall        unseen_recall        seen_recall        false_alarm       
+                                         mean    std   mean    std          mean    std          mean    std        mean    std        mean    std
+model                                                                                                                                             
+quantum ZZ (pi-map)                     0.773  0.023  0.769  0.029         0.663  0.042         0.309  0.125       0.809  0.027       0.080  0.003
+quantum ZZ (xy-map)                     0.765  0.012  0.758  0.015         0.647  0.020         0.260  0.051       0.807  0.037       0.079  0.003
+quantum angle                           0.776  0.023  0.770  0.029         0.662  0.038         0.306  0.078       0.808  0.038       0.074  0.011
+classical twin                          0.776  0.023  0.770  0.029         0.662  0.038         0.306  0.078       0.808  0.038       0.074  0.011
+RBF SVM                                 0.767  0.033  0.759  0.042         0.650  0.059         0.283  0.094       0.802  0.059       0.079  0.003
+logistic regression                     0.765  0.020  0.754  0.022         0.635  0.025         0.381  0.086       0.740  0.032       0.064  0.021
+ref: random forest (same data)          0.773  0.014  0.768  0.018         0.659  0.026         0.380  0.050       0.775  0.019       0.076  0.004
+ref: gradient boosting (same data)      0.760  0.013  0.750  0.016         0.633  0.024         0.291  0.050       0.774  0.024       0.072  0.024
+ceiling: random forest (full data)      0.770    NaN  0.753    NaN         0.616    NaN         0.247    NaN       0.769    NaN       0.027    NaN
+ceiling: gradient boosting (full data)  0.799    NaN  0.791    NaN         0.669    NaN         0.421    NaN       0.771    NaN       0.029    NaN
+    seed                                   model                       params  cv_acc  kernel_median
+0      0                     quantum ZZ (pi-map)   {"scale": 0.01, "C": 1000}   0.982       0.974864
+1      0                     quantum ZZ (xy-map)      {"scale": 0.1, "C": 10}   0.980       0.924326
+2      0                           quantum angle     {"scale": 0.1, "C": 100}   0.982       0.980172
+3      0                          classical twin     {"scale": 0.1, "C": 100}   0.982       0.980172
+4      0                                 RBF SVM  {"gamma": 0.001, "C": 1000}   0.984            NaN
+5      0                     logistic regression    {"C": 3.1622776601683795}   0.978            NaN
+6      0          ref: random forest (same data)                     defaults     NaN            NaN
+7      0      ref: gradient boosting (same data)                     defaults     NaN            NaN
+8      1                     quantum ZZ (pi-map)   {"scale": 0.03, "C": 1000}   0.954       0.818745
+9      1                     quantum ZZ (xy-map)    {"scale": 0.1, "C": 1000}   0.962       0.919657
+10     1                           quantum angle    {"scale": 0.3, "C": 1000}   0.962       0.823839
+11     1                          classical twin    {"scale": 0.3, "C": 1000}   0.962       0.823839
+12     1                                 RBF SVM   {"gamma": 0.001, "C": 100}   0.960            NaN
+13     1                     logistic regression    {"C": 1.6155980984398746}   0.946            NaN
+14     1          ref: random forest (same data)                     defaults     NaN            NaN
+15     1      ref: gradient boosting (same data)                     defaults     NaN            NaN
+16     2                     quantum ZZ (pi-map)   {"scale": 0.01, "C": 1000}   0.976       0.974673
+17     2                     quantum ZZ (xy-map)   {"scale": 0.03, "C": 1000}   0.982       0.992784
+18     2                           quantum angle     {"scale": 0.1, "C": 100}   0.978       0.980029
+19     2                          classical twin     {"scale": 0.1, "C": 100}   0.978       0.980029
+20     2                                 RBF SVM  {"gamma": 0.001, "C": 1000}   0.982            NaN
+21     2                     logistic regression    {"C": 1.6155980984398746}   0.950            NaN
+22     2          ref: random forest (same data)                     defaults     NaN            NaN
+23     2      ref: gradient boosting (same data)                     defaults     NaN            NaN
+24     3                     quantum ZZ (pi-map)   {"scale": 0.01, "C": 1000}   0.980       0.980369
+25     3                     quantum ZZ (xy-map)     {"scale": 0.1, "C": 100}   0.976       0.925729
+26     3                           quantum angle     {"scale": 0.3, "C": 100}   0.980       0.836532
+27     3                          classical twin     {"scale": 0.3, "C": 100}   0.980       0.836532
+28     3                                 RBF SVM     {"gamma": 0.1, "C": 100}   0.980            NaN
+29     3                     logistic regression     {"C": 46.41588833612782}   0.972            NaN
+30     3          ref: random forest (same data)                     defaults     NaN            NaN
+31     3      ref: gradient boosting (same data)                     defaults     NaN            NaN
+32     4                     quantum ZZ (pi-map)    {"scale": 0.03, "C": 100}   0.982       0.774913
+33     4                     quantum ZZ (xy-map)      {"scale": 0.3, "C": 10}   0.980       0.464372
+34     4                           quantum angle      {"scale": 0.3, "C": 10}   0.982       0.808048
+35     4                          classical twin      {"scale": 0.3, "C": 10}   0.982       0.808048
+36     4                                 RBF SVM    {"gamma": 0.01, "C": 100}   0.982            NaN
+37     4                     logistic regression     {"C": 0.825404185268019}   0.944            NaN
+38     4          ref: random forest (same data)                     defaults     NaN            NaN
+39     4      ref: gradient boosting (same data)                     defaults     NaN            NaN
+40    -1      ceiling: random forest (full data)                     defaults     NaN            NaN
+41    -1  ceiling: gradient boosting (full data)                     defaults     NaN            NaN
